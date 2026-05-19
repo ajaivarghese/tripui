@@ -122,7 +122,7 @@ MOCK_ITINERARY_DETAILS = {
                 },
                 {
                     "time": "07:30 PM",
-                    "icon": "🚌",
+                    "icon": "",
                     "title": "Restaurant Home",
                     "tagClass": "tag-restaurant",
                     "tagLabel": "Restaurant",

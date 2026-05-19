@@ -29,7 +29,10 @@ import AccommodationList from './AccommodationList';
 import LocalTourView from './LocalTourView';
 import LocalTourBook from './LocalTourBook';
 import AttractionsList from './AttractionsList'; 
-import AttractionsBook from './AttractionsBook'; // NEW IMPORT
+import AttractionsBook from './AttractionsBook';
+
+// --- NEW: Restaurant Component ---
+import RestaurantList from './RestaurantList';
 
 function App() {
   // ==========================================
@@ -63,11 +66,14 @@ function App() {
   const [adventureData, setAdventureData] = useState(null);
   const [activityData, setActivityData] = useState(null);
   const [attractionData, setAttractionData] = useState(null); 
-  const [attractionBookHtml, setAttractionBookHtml] = useState(null); // NEW BOOKING TARGET HTML
-  const [selectedAttractionItem, setSelectedAttractionItem] = useState(null); // TARGET ITEM STATE
+  const [attractionBookHtml, setAttractionBookHtml] = useState(null); 
+  const [selectedAttractionItem, setSelectedAttractionItem] = useState(null); 
   const [localTourData, setLocalTourData] = useState(null);
   const [detailedTourViewData, setDetailedTourViewData] = useState(null);
   const [bookTourHtmlData, setBookTourHtmlData] = useState(null); 
+
+  // Restaurant Flow Data (NEW)
+  const [restaurantData, setRestaurantData] = useState(null);
 
   // Loading States
   const [isLoading, setIsLoading] = useState(false);
@@ -220,11 +226,20 @@ function App() {
           onShowActivityList={(actData) => { setActivityData(actData); setCurrentView('activityList'); }}
           onShowAttractionList={(attrData) => { setAttractionData(attrData); setCurrentView('attractionsList'); }}
           onShowAccommodationList={() => setCurrentView('accommodationList')}
-          onShowLocalTourList={(localTourData) => { setLocalTourData(localTourData); setCurrentView('localTourList'); }}          
+          onShowLocalTourList={(localTourData) => { setLocalTourData(localTourData); setCurrentView('localTourList'); }}
+          // NEW: Restaurant List handler
+          onShowRestaurantList={(restData) => { setRestaurantData(restData); setCurrentView('restaurantList'); }}          
         />
       )}
 
-      {/* --- Attractions Views --- */}
+      {/* --- Experiences / Dining Views --- */}
+      {!isDetailsLoading && currentView === 'restaurantList' && (
+        <RestaurantList 
+          htmlContent={restaurantData} 
+          onBack={() => setCurrentView('timeline')}
+        />
+      )}
+
       {!isDetailsLoading && currentView === 'attractionsList' && (
         <AttractionsList 
           htmlContent={attractionData} 
@@ -237,7 +252,6 @@ function App() {
         />
       )}
 
-      {/* NEW CHECKOUT COMPONENT RENDER */}
       {!isDetailsLoading && currentView === 'attractionsBook' && (
         <AttractionsBook 
           htmlContent={attractionBookHtml}

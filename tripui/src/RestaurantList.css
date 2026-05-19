@@ -1,0 +1,299 @@
+/* --- GLOBAL STYLES (SCOPED TO CONTAINER) --- */
+.restaurant-container { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  padding: 20px 15px; 
+  max-width: 800px; 
+  margin: 0 auto;
+  color: #4a5568; 
+  padding-bottom: 60px; 
+}
+
+.restaurant-container h1 { 
+  color: #2d3748; 
+  margin-bottom: 20px; 
+  font-size: 22px; 
+  text-align: center; 
+}
+
+/* --- TRIP SUMMARY CARD --- */
+.restaurant-container .summary-card {
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.restaurant-container .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.restaurant-container .sum-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.restaurant-container .sum-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.restaurant-container .sum-icon { font-size: 18px; }
+
+.restaurant-container .divider {
+  width: 100%;
+  height: 1px;
+  background-color: #e2e8f0;
+}
+
+/* Form Elements within Summary */
+.restaurant-container .time-select {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2d3748;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background-color: #f8fafc;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%; 
+}
+.restaurant-container .time-select:hover, 
+.restaurant-container .time-select:focus {
+  border-color: #cbd5e0;
+  background-color: #ffffff;
+}
+
+/* --- TABS NAVIGATION --- */
+.restaurant-container .tabs-nav {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.restaurant-container .tab-btn {
+  flex: 1;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #e2e8f0;
+  color: #4a5568;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.restaurant-container .tab-btn:hover { background-color: #cbd5e0; }
+
+.restaurant-container .tab-btn.active {
+  background-color: #4a5568;
+  color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Tab Content Views */
+.restaurant-container .tab-content {
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+/* --- MAP CONTAINER --- */
+.restaurant-container .map-wrapper {
+  width: 100%;
+  height: calc(100vh - 350px);
+  min-height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  background-color: #cbd5e0;
+  position: relative;
+  display: flex;
+}
+
+.restaurant-container .map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  display: block; 
+  border: none;
+}
+
+/* --- SEARCH BAR --- */
+.restaurant-container .search-wrapper { position: relative; width: 100%; margin-bottom: 20px; }
+
+.restaurant-container .search-input {
+  width: 100%; padding: 12px 45px 12px 20px; font-size: 15px;
+  color: #4a5568; background-color: #ffffff; 
+  border: 1px solid #e2e8f0; border-radius: 50px; 
+  outline: none; box-sizing: border-box;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+.restaurant-container .search-input:focus { border-color: #cbd5e0; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+.restaurant-container .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #a0aec0; pointer-events: none; }
+
+/* --- RESTAURANT CARD --- */
+.restaurant-container #stay-list { width: 100%; display: flex; flex-direction: column; gap: 15px; }
+
+.restaurant-container .stay-card {
+  background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+  box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, opacity 0.3s;
+  overflow: hidden; position: relative;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Header Section */
+.restaurant-container .card-header {
+  display: flex; 
+  flex-direction: row; 
+  padding: 15px; 
+  cursor: pointer; 
+  user-select: none; 
+  align-items: stretch; 
+  gap: 12px;
+}
+
+.restaurant-container .header-image {
+  width: 80px; height: 80px; 
+  border-radius: 10px; overflow: hidden; flex-shrink: 0; background-color: #cbd5e0;
+}
+.restaurant-container .header-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.restaurant-container .header-content { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; min-height: 80px; }
+
+.restaurant-container .header-right {
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; margin-left: auto;
+}
+
+.restaurant-container .badge-row { display: flex; gap: 6px; margin-bottom: 4px; align-items: center; }
+
+.restaurant-container .stay-type { 
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 4px 6px; border-radius: 4px; 
+}
+.restaurant-container .type-finedining { background-color: #ebf8ff; color: #2b6cb0; }
+.restaurant-container .type-casual { background-color: #f0fff4; color: #276749; }
+.restaurant-container .type-cafe { background-color: #fffaf0; color: #c05621; }
+
+.restaurant-container .price-badge {
+  font-size: 13px; font-weight: 700; color: #4a5568;
+  padding: 2px 0px; border-radius: 6px; letter-spacing: 1px; white-space: nowrap;
+}
+
+.restaurant-container .stay-title { font-size: 16px; font-weight: 700; color: #2d3748; margin-bottom: 2px; }
+.restaurant-container .stay-location { font-size: 12px; color: #718096; display: flex; align-items: center; gap: 4px; }
+.restaurant-container .rating { color: #ecc94b; font-size: 13px; font-weight: 600; margin-top: 4px; }
+
+.restaurant-container .chevron { color: #a0aec0; transition: transform 0.3s; }
+.restaurant-container .stay-card.open .chevron { transform: rotate(180deg); }
+
+/* Body Section (Collapsible) */
+.restaurant-container .card-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; background-color: #fff;
+}
+.restaurant-container .stay-card.open .card-body { max-height: 1200px; border-top: 1px solid #f0f0f0; }
+
+.restaurant-container .body-inner { padding: 20px; }
+
+.restaurant-container .review-summary {
+  background-color: #f7fafc; border-left: 4px solid #4299e1; padding: 12px;
+  font-size: 13px; color: #4a5568; font-style: italic; margin-bottom: 20px; border-radius: 0 8px 8px 0;
+}
+
+.restaurant-container .section-title { font-size: 14px; font-weight: 700; color: #2d3748; margin-bottom: 10px; display: block; }
+
+.restaurant-container .amenities-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.restaurant-container .amenity-tag {
+  font-size: 11px; background-color: #edf2f7; color: #4a5568; padding: 5px 10px; border-radius: 50px;
+  display: flex; align-items: center; gap: 4px;
+}
+
+.restaurant-container .action-footer { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  margin-top: 20px; 
+}
+
+.restaurant-container .btn {
+  width: 100%; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  text-align: center; text-decoration: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 0.2s;
+  box-sizing: border-box;
+}
+.restaurant-container .btn:hover { opacity: 0.9; }
+
+.restaurant-container .btn-web { background-color: #ebf8ff; color: #2b6cb0; }
+.restaurant-container .btn-map { background-color: #fff5f5; color: #e53e3e; }
+
+.restaurant-container .btn-book { 
+  background-color: #718096;
+  color: white; 
+}
+.restaurant-container .btn-book:hover { background-color: #4a5568; }
+
+.restaurant-container #no-results { text-align: center; color: #a0aec0; margin-top: 30px; }
+
+/* --- TABLET & DESKTOP SCREENS (768px and up) --- */
+@media (min-width: 768px) {
+  .restaurant-container { padding: 40px 20px; }
+  .restaurant-container h1 { font-size: 26px; margin-bottom: 25px; text-align: left; align-self: flex-start; width: 100%; }
+
+  .restaurant-container .summary-card {
+    flex-direction: row; justify-content: space-between; align-items: center;
+    padding: 20px 30px; gap: 0;
+  }
+  .restaurant-container .summary-item { width: auto; }
+  .restaurant-container .divider { width: 1px; height: 40px; }
+  .restaurant-container .time-select { width: auto; }
+
+  .restaurant-container .tabs-nav { margin-bottom: 25px; }
+  .restaurant-container .tab-btn { font-size: 15px; }
+
+  .restaurant-container .map-wrapper { height: calc(100vh - 250px); min-height: 600px; }
+
+  .restaurant-container .stay-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border-color: #cbd5e0; }
+  
+  .restaurant-container .card-header { padding: 20px; gap: 20px; }
+  .restaurant-container .header-image { width: 100px; height: 100px; }
+  .restaurant-container .header-content { min-height: 100px; }
+  .restaurant-container .stay-type { font-size: 11px; padding: 4px 8px; }
+  .restaurant-container .price-badge { font-size: 14px; }
+  .restaurant-container .stay-title { font-size: 18px; margin-bottom: 4px; }
+  .restaurant-container .stay-location { font-size: 13px; }
+  .restaurant-container .rating { font-size: 14px; margin-top: 5px; }
+
+  .restaurant-container .body-inner { padding: 25px; }
+  .restaurant-container .review-summary { font-size: 14px; }
+  .restaurant-container .amenity-tag { font-size: 12px; padding: 5px 12px; }
+
+  .restaurant-container .action-footer { flex-direction: row; }
+  .restaurant-container .btn { width: auto; flex: 1; padding: 10px; font-size: 13px; }
+  .restaurant-container .btn-book { flex: 2; }
+}

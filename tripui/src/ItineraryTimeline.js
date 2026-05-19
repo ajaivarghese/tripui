@@ -15,7 +15,8 @@ const ItineraryTimeline = ({
   onShowActivityList,
   onShowAccommodationList,
   onShowLocalTourList,
-  onShowAttractionList // Added new prop callback
+  onShowAttractionList,
+  onShowRestaurantList // Added new prop callback
 }) => {
   const [expandedDays, setExpandedDays] = useState(
     timelineData ? timelineData.reduce((acc, day) => ({ ...acc, [day.dayId]: true }), {}) : {}
@@ -43,8 +44,11 @@ const ItineraryTimeline = ({
     const isAdventure = event.tagLabel && event.tagLabel.toLowerCase().includes('adventure');
     const isActivity = event.tagLabel && event.tagLabel.toLowerCase().includes('activity');
     const isLocalTour = event.tagLabel && event.tagLabel.toLowerCase().includes('local tour');
-    const isAttraction = event.tagLabel && event.tagLabel.toLowerCase().includes('attraction'); // Added Attraction detection
+    const isAttraction = event.tagLabel && event.tagLabel.toLowerCase().includes('attraction'); 
     
+    // Restaurant detection
+    const isRestaurant = titleLower.includes('restaurant') || titleLower.includes('dining') || (event.tagLabel && event.tagLabel.toLowerCase().includes('restaurant')) || event.icon === '🍽️';
+
     // Check if the event card represents a stay/accommodation
     const isAccommodation = event.tagLabel?.toLowerCase().includes('stay') || 
                             titleLower.includes('stay') || 
@@ -214,7 +218,6 @@ const ItineraryTimeline = ({
         setLoadingEventId(null);
       }      
     } else if (isAttraction) {
-      // API call block for Attraction tag handling
       setLoadingEventId(event.id || event.title);
       try {
         const response = await fetch('https://cuddly-fortnight-4w4xx4vwwwrh4qj-8000.app.github.dev/trip/attractions/list', {
@@ -230,6 +233,25 @@ const ItineraryTimeline = ({
         console.error("Error initiating attraction search:", error);
         alert("Failed to reach attraction list API.");
         if (onShowAttractionList) onShowAttractionList(null); 
+      } finally {
+        setLoadingEventId(null);
+      }
+    } else if (isRestaurant) {
+      setLoadingEventId(event.id || event.title);
+      try {
+        const response = await fetch('https://cuddly-fortnight-4w4xx4vwwwrh4qj-8000.app.github.dev/trip/restaurant/lists', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ eventId: event.id, title: event.title })
+        });
+        
+        const restaurantHtml = await response.text();
+
+        if (onShowRestaurantList) onShowRestaurantList(restaurantHtml);
+      } catch (error) {
+        console.error("Error initiating restaurant search:", error);
+        alert("Failed to reach restaurant list API.");
+        if (onShowRestaurantList) onShowRestaurantList(null); 
       } finally {
         setLoadingEventId(null);
       }
