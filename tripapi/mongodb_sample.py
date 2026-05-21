@@ -3,7 +3,8 @@ from typing import Optional, Union
 import pymongo
 from fastapi import APIRouter
 from pydantic import BaseModel
-from pymongo.server_api import ServerApi
+
+# from pymongo.server_api import ServerApi
 
 # Initialize the router
 router = APIRouter()
@@ -28,7 +29,9 @@ async def get_mongodb_sample():
     # public_ip = urllib.request.urlopen("https://ipify.org").read().decode("utf8")
     uri = "mongodb+srv://iaway_admin:GzwYMTP7QpDd9zPY@cluster0.ootyyq2.mongodb.net/?appName=Cluster0"
 
-    client = pymongo.AsyncMongoClient(uri, server_api=ServerApi("1"))
+    client = pymongo.AsyncMongoClient(uri)
+    db = client["sample_airbnb"]
+    collection = db["listingsAndReviews"]
 
     # Send a ping to confirm a successful connection
     try:
@@ -36,6 +39,13 @@ async def get_mongodb_sample():
         api_messages.append(
             "Pinged your deployment. You successfully connected to MongoDB!"
         )
+
+        api_messages.append("--- Reading Documents ---")
+        # Find a single document by a specific field
+        alice = collection.find_one({"name": "Ribeira Charming Duplex"})
+        # Cast to string so the ObjectId doesn't break JSON serialization
+        api_messages.append(f"Found Alice: {str(alice)}")
+
     except Exception as e:
         api_messages.append(e)
 
