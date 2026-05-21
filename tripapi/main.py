@@ -16,6 +16,7 @@ import local_tour
 import local_tour_book
 import local_tour_list
 import local_tour_view
+import mongodb_sample
 import rental_vehicle_view
 import restaurant_list_view  # --- NEW IMPORT ---
 import taxi_list_view
@@ -57,6 +58,7 @@ app.include_router(local_tour_list.router)
 app.include_router(local_tour_view.router)
 app.include_router(local_tour_book.router)
 app.include_router(restaurant_list_view.router)  # --- NEW ROUTER INCLUSION ---
+app.include_router(mongodb_sample.router)
 
 
 # --- Request Model for Search[cite: 5] ---
