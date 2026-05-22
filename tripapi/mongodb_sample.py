@@ -42,9 +42,20 @@ async def get_mongodb_sample():
 
         api_messages.append("--- Reading Documents ---")
         # Find a single document by a specific field
-        alice = collection.find_one({"name": "Ribeira Charming Duplex"})
+        alice = await collection.find_one({"name": "Ribeira Charming Duplex"})
+        if alice is not None:
+            user_name = alice.get("name")
         # Cast to string so the ObjectId doesn't break JSON serialization
-        api_messages.append(f"Found Alice: {str(alice)}")
+        api_messages.append(f"Found Alice: {user_name}")
+
+        # ==========================================
+        # D: DELETE
+        # ==========================================
+        api_messages.append("--- Deleting Documents ---")
+
+        # Delete a single document
+        await collection.delete_one({"name": "Horto flat with small garden"})
+        api_messages.append("Deleted Horto flat with small garden22.")
 
     except Exception as e:
         api_messages.append(e)
