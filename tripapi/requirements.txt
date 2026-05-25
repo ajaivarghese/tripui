@@ -2,4 +2,5 @@ fastapi
 uvicorn
 pydantic[email]
 pymongo[srv]
-
+sqlalchemy 
+psycopg2-binary
