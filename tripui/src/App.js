@@ -89,7 +89,7 @@ function App() {
     setDetailedViewData(null); 
 
     try {
-      const response = await fetch('https://cuddly-fortnight-4w4xx4vwwwrh4qj-8000.app.github.dev/trip/search', {
+      const response = await fetch('https://jubilant-couscous-646jj6549p6f4rpx-8000.app.github.dev/trip/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: searchTerm }),
