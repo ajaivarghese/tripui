@@ -12,19 +12,7 @@ const defaultVehicles = [
 ];
 
 const RentalBooking = ({ rentalData, onBack }) => {
-  // If the backend returned a raw HTML string instead of JSON, we can render it safely in an iframe.
-  if (typeof rentalData === 'string' && rentalData.trim().startsWith('<!DOCTYPE html>')) {
-    return (
-      <div className="rental-html-wrapper">
-        <button className="rental-back-btn" onClick={onBack}>← Back to Timeline</button>
-        <iframe title="Rental Booking HTML" srcDoc={rentalData} style={{ width: '100%', height: '800px', border: 'none' }} />
-      </div>
-    );
-  }
-
-  // Otherwise, use React flow using passed JSON data or fallback
-  const vehicles = Array.isArray(rentalData) && rentalData.length > 0 ? rentalData : defaultVehicles;
-
+  // All Hooks must be called before any early return
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,7 +22,7 @@ const RentalBooking = ({ rentalData, onBack }) => {
     const today = new Date();
     const tomorrow = new Date();
     tomorrow.setDate(today.getDate() + 3);
-    
+
     setStartDate(today.toISOString().split('T')[0]);
     setEndDate(tomorrow.toISOString().split('T')[0]);
   }, []);
@@ -49,6 +37,19 @@ const RentalBooking = ({ rentalData, onBack }) => {
     }
   }, [startDate, endDate]);
 
+  // If the backend returned a raw HTML string instead of JSON, render it safely in an iframe.
+  if (typeof rentalData === 'string' && rentalData.trim().startsWith('<!DOCTYPE html>')) {
+    return (
+      <div className="rental-html-wrapper">
+        <button className="rental-back-btn" onClick={onBack}>← Back to Timeline</button>
+        <iframe title="Rental Booking HTML" srcDoc={rentalData} style={{ width: '100%', height: '800px', border: 'none' }} />
+      </div>
+    );
+  }
+
+  // Otherwise, use React flow using passed JSON data or fallback
+  const vehicles = Array.isArray(rentalData) && rentalData.length > 0 ? rentalData : defaultVehicles;
+
   const handleStartDateChange = (e) => {
     const newStart = e.target.value;
     setStartDate(newStart);
@@ -58,7 +59,7 @@ const RentalBooking = ({ rentalData, onBack }) => {
   const filteredVehicles = vehicles.filter(v => {
     const searchLower = searchTerm.toLowerCase().trim();
     return (
-      v.name.toLowerCase().includes(searchLower) || 
+      v.name.toLowerCase().includes(searchLower) ||
       v.vendor.toLowerCase().includes(searchLower) ||
       v.type.toLowerCase().includes(searchLower) ||
       v.driverType.toLowerCase().includes(searchLower) ||
@@ -73,29 +74,29 @@ const RentalBooking = ({ rentalData, onBack }) => {
   return (
     <div className="rental-container">
       <button className="rental-back-btn" onClick={onBack}>← Back to Timeline</button>
-      
+
       <h1 className="rental-title">Vehicle Rental</h1>
 
       <div className="rental-trip-bar">
         <div className="rental-date-group">
           <label className="rental-date-label">Pick-Up Date</label>
-          <input 
-            type="date" 
-            className="rental-date-input" 
+          <input
+            type="date"
+            className="rental-date-input"
             value={startDate}
             min={new Date().toISOString().split('T')[0]}
-            onChange={handleStartDateChange} 
+            onChange={handleStartDateChange}
           />
         </div>
 
         <div className="rental-date-group">
           <label className="rental-date-label">Drop-Off Date</label>
-          <input 
-            type="date" 
-            className="rental-date-input" 
+          <input
+            type="date"
+            className="rental-date-input"
             value={endDate}
             min={startDate}
-            onChange={(e) => setEndDate(e.target.value)} 
+            onChange={(e) => setEndDate(e.target.value)}
           />
         </div>
 
@@ -105,10 +106,10 @@ const RentalBooking = ({ rentalData, onBack }) => {
       </div>
 
       <div className="rental-search-wrapper">
-        <input 
-          type="text" 
-          className="rental-search-input" 
-          placeholder="Search by name, driver, etc..." 
+        <input
+          type="text"
+          className="rental-search-input"
+          placeholder="Search by name, driver, etc..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -140,7 +141,7 @@ const RentalBooking = ({ rentalData, onBack }) => {
                   <span className={`rental-v-type-badge ${v.categoryClass}`}>{v.type}</span>
                   <span className={`rental-driver-badge ${driverClass}`}>{driverIcon} {v.driverType}</span>
                 </div>
-                
+
                 <div className="rental-v-content">
                   <div className="rental-v-header">
                     <div className="rental-v-name">{v.name}</div>
@@ -161,8 +162,8 @@ const RentalBooking = ({ rentalData, onBack }) => {
                     <div className="rental-price-row">
                       <span className="rental-daily-rate">${v.pricePerDay} / day</span>
                       <div style={{ textAlign: 'right' }}>
-                         <span className="rental-total-label">Total for {currentDays} Days</span>
-                         <div className="rental-total-price">${totalPrice.toLocaleString()}</div>
+                        <span className="rental-total-label">Total for {currentDays} Days</span>
+                        <div className="rental-total-price">${totalPrice.toLocaleString()}</div>
                       </div>
                     </div>
                     <button className="rental-book-btn" onClick={() => handleBook(v.name)}>Select Vehicle</button>
