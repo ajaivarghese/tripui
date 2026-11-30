@@ -99,7 +99,7 @@ function App() {
       setCurrentView('home');
     } catch (error) {
       console.error("Failed to fetch itineraries:", error);
-      alert("Failed to reach the search API. Please check your backend.");
+      alert("Failed to reach the search API. Please check your backend." + error );
     } finally {
       setIsLoading(false);
     }
@@ -120,7 +120,7 @@ function App() {
       setCurrentView('timeline'); 
     } catch (error) {
       console.error("Failed to fetch itinerary details:", error);
-      alert("Failed to load itinerary details.");
+      alert("Failed to load itinerary details. " + error);
     } finally {
       setIsDetailsLoading(false);
     }
@@ -140,7 +140,7 @@ function App() {
       setCurrentView('localTourView');
     } catch (error) {
       console.error("Failed to fetch detailed local tour content:", error);
-      alert("Failed to load local tour details view.");
+      alert("Failed to load local tour details view." + error);
     } finally {
       setIsDetailsLoading(false);
     }
@@ -160,7 +160,7 @@ function App() {
       setCurrentView('localTourBook');
     } catch (error) {
       console.error("Failed to reach booking entry API:", error);
-      alert("Encountered network error reaching checkout endpoint.");
+      alert("Encountered network error reaching checkout endpoint." + error);
     } finally {
       setIsDetailsLoading(false);
     }
