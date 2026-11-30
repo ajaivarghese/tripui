@@ -89,7 +89,7 @@ function App() {
     setDetailedViewData(null); 
 
     try {
-      const response = await fetch('https://jubilant-couscous-646jj6549p6f4rpx-8000.app.github.dev/trip/search', {
+      const response = await fetch('http://82.165.215.23/trip/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: searchTerm }),
@@ -109,7 +109,7 @@ function App() {
     setIsDetailsLoading(true);
 
     try {
-      const response = await fetch('https://cuddly-fortnight-4w4xx4vwwwrh4qj-8000.app.github.dev/trip/itinerary/view', {
+      const response = await fetch('http://82.165.215.23/trip/itinerary/view', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ trip_id: tripId }),
@@ -129,7 +129,7 @@ function App() {
   const fetchDetailedLocalTourView = async (tourId, tourTitle) => {
     setIsDetailsLoading(true);
     try {
-      const response = await fetch('https://cuddly-fortnight-4w4xx4vwwwrh4qj-8000.app.github.dev/trip/local_tour/view', {
+      const response = await fetch('http://82.165.215.23/trip/local_tour/view', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tour_id: tourId, title: tourTitle })
@@ -149,7 +149,7 @@ function App() {
   const handleInitiateLocalTourBooking = async (tourDetailsPayload) => {
     setIsDetailsLoading(true);
     try {
-      const response = await fetch('https://cuddly-fortnight-4w4xx4vwwwrh4qj-8000.app.github.dev/trip/local_tour/book', {
+      const response = await fetch('http://82.165.215.23/trip/local_tour/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tour: tourDetailsPayload })
