@@ -89,7 +89,7 @@ function App() {
     setDetailedViewData(null); 
 
     try {
-      const response = await fetch('http://82.165.215.23/trip/search', {
+      const response = await fetch('https://travelapi.myvnc.com/trip/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: searchTerm }),
@@ -99,7 +99,7 @@ function App() {
       setCurrentView('home');
     } catch (error) {
       console.error("Failed to fetch itineraries:", error);
-      alert("Failed to reach the search API. Please check your backend." + error );
+      alert("Failed to reach the search API. Please check your backend." + error);
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +109,7 @@ function App() {
     setIsDetailsLoading(true);
 
     try {
-      const response = await fetch('http://82.165.215.23/trip/itinerary/view', {
+      const response = await fetch('https://travelapi.myvnc.com/trip/itinerary/view', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ trip_id: tripId }),
@@ -120,7 +120,7 @@ function App() {
       setCurrentView('timeline'); 
     } catch (error) {
       console.error("Failed to fetch itinerary details:", error);
-      alert("Failed to load itinerary details. " + error);
+      alert("Failed to load itinerary details." + error);
     } finally {
       setIsDetailsLoading(false);
     }
@@ -129,7 +129,7 @@ function App() {
   const fetchDetailedLocalTourView = async (tourId, tourTitle) => {
     setIsDetailsLoading(true);
     try {
-      const response = await fetch('http://82.165.215.23/trip/local_tour/view', {
+      const response = await fetch('https://travelapi.myvnc.com/trip/local_tour/view', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tour_id: tourId, title: tourTitle })
@@ -149,7 +149,7 @@ function App() {
   const handleInitiateLocalTourBooking = async (tourDetailsPayload) => {
     setIsDetailsLoading(true);
     try {
-      const response = await fetch('http://82.165.215.23/trip/local_tour/book', {
+      const response = await fetch('https://travelapi.myvnc.com/trip/local_tour/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tour: tourDetailsPayload })

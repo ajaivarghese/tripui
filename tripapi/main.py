@@ -28,11 +28,18 @@ from pydantic import BaseModel
 
 app = FastAPI(title="Travel Itinerary API")
 
+origins = [
+    "https://travelapi.myvnc.com",
+    "http://travelapi.myvnc.com",
+    "http://localhost:5173",
+    "http://localhost:8000",
+]
+
 # Enable CORS for React frontend[cite: 5]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
